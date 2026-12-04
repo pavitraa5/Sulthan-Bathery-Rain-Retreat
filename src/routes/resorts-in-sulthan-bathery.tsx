@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowRight, Binoculars, Coffee, Heart, PawPrint, Sun, Trees, Users, Wheat } from "lucide-react";
+import { ArrowRight, Binoculars, Coffee, Heart, MapPin, PawPrint, Phone, Sun, Trees, Users, Wheat } from "lucide-react";
 
 import heroAerial from "@/assets/raindrops/hero-aerial.jpg.asset.json";
 import couple from "@/assets/raindrops/couple-veranda.jpg.asset.json";
@@ -135,6 +135,7 @@ function SulthanBatheryPage() {
         <Activities />
         <IdealFor />
         <Attractions />
+        <LocationMap />
         <PlanYourStay />
         <Faq />
       </main>
@@ -563,6 +564,82 @@ function Attractions() {
             After exploring the attractions around Sulthan Bathery, return to your cottage to relax in peaceful
             plantation surroundings.
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Google Maps location of Raindrops Resorts (shared place link: https://share.google/Rcr9VY7j8xr6GJ3wV) */
+const MAP_EMBED = "https://maps.google.com/maps?q=Raindrops+Resorts+Wayanad&z=15&output=embed";
+const MAP_SHARE = "https://share.google/Rcr9VY7j8xr6GJ3wV";
+const MAP_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Raindrops+Resorts+Wayanad";
+
+function LocationMap() {
+  return (
+    <section className="py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-10">
+        <SectionLabel>Finding Us</SectionLabel>
+        <h2 className="heading-display text-3xl md:text-4xl">
+          Location of Raindrops Resorts in Sulthan Bathery
+        </h2>
+        <p className="prose-body mt-5 max-w-3xl">
+          Raindrops Resorts stands at Nambikoli on Sultan Bathery Road, in the Vayal Nadu area of Wayanad,
+          Kerala. The property sits inside a working coffee plantation overlooking paddy fields, a short
+          drive from Sulthan Bathery town and the region's main attractions.
+        </p>
+
+        <div className="mt-10 border border-border shadow-soft">
+          <iframe
+            title="Map showing the location of Raindrops Resorts on Sultan Bathery Road, Wayanad"
+            src={MAP_EMBED}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="block h-[380px] w-full border-0 md:h-[520px]"
+          />
+        </div>
+
+        <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
+          <div className="bg-cream p-6">
+            <div className="flex items-center gap-3">
+              <MapPin className="size-5 text-primary" />
+              <span className="eyebrow">Address</span>
+            </div>
+            <p className="prose-body mt-3 text-sm">{contact.address}</p>
+            <p className="prose-body mt-1 text-sm">Sultan Bathery, Wayanad District, Kerala</p>
+          </div>
+
+          <div className="bg-cream p-6">
+            <div className="flex items-center gap-3">
+              <Phone className="size-5 text-primary" />
+              <span className="eyebrow">Call / WhatsApp</span>
+            </div>
+            <p className="prose-body mt-3 text-sm">{contact.phoneDisplay}</p>
+            <p className="prose-body mt-1 text-sm">Landline {contact.landline}</p>
+          </div>
+
+          <div className="bg-cream p-6">
+            <div className="flex items-center gap-3">
+              <ArrowRight className="size-5 text-primary" />
+              <span className="eyebrow">Get Here</span>
+            </div>
+            <p className="prose-body mt-3 text-sm">
+              Open the map for turn-by-turn directions from your location.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button asChild variant="brand" className="h-10 px-4 text-xs">
+                <a href={MAP_DIRECTIONS} target="_blank" rel="noreferrer">
+                  Get Directions
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="h-10 px-4 text-xs">
+                <a href={MAP_SHARE} target="_blank" rel="noreferrer">
+                  View on Google Maps
+                </a>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
